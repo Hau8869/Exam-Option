@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exam Gallery | 自定义考试查询</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">EG</span>
+        <div>
+          <p class="eyebrow">Exam Gallery</p>
+          <h1>自定义考试查询</h1>
+        </div>
+      </div>
+      <div class="window-chip" aria-label="当前查询时间范围">
+        <span id="windowStart">2026.05.26</span>
+        <span aria-hidden="true">→</span>
+        <span id="windowEnd">2026.08.26</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow">For people with pockets of free time</p>
+          <h2>按时间顺序挑一个值得备考的考试</h2>
+          <p>
+            自定义你的空闲日期，覆盖语言、升学、IT、商业、项目管理和营销等方向。固定日期考试按考试日排序；随时预约的在线考试会标为开放预约。
+          </p>
+        </div>
+        <div class="calendar-visual" aria-hidden="true">
+          <div class="month-card">
+            <span id="visualStartMonth">May</span>
+            <strong id="visualStartDay">26</strong>
+            <small>Start</small>
+          </div>
+          <div class="timeline-line"></div>
+          <div class="month-card accent">
+            <span id="visualEndMonth">Aug</span>
+            <strong id="visualEndDay">26</strong>
+            <small>End</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="考试筛选">
+        <div class="search-row">
+          <label class="search-box">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m21 21-4.2-4.2m1.2-5.3a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" /></svg>
+            </span>
+            <span class="sr-only">搜索考试名字</span>
+            <input id="searchInput" type="search" placeholder="搜索考试名字，比如 IELTS、PMP、HSK" autocomplete="off" />
+          </label>
+          <button id="resetButton" class="icon-button" type="button" title="重置筛选" aria-label="重置筛选">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.3-6.4M21 12a9 9 0 0 1-15.3 6.4M18 3v5h-5M6 21v-5h5" /></svg>
+          </button>
+        </div>
+
+        <div class="date-row" aria-label="自定义日期范围">
+          <label>
+            <span>开始日期</span>
+            <input id="startDate" type="date" />
+          </label>
+          <label>
+            <span>考试日期到</span>
+            <input id="endDate" type="date" />
+          </label>
+          <div class="date-note" id="dateNote">固定日期考试会按这个区间筛选，开放预约考试会保留。</div>
+        </div>
+
+        <div class="filter-grid">
+          <label>
+            <span>考试种类</span>
+            <select id="categoryFilter">
+              <option value="all">全部学科</option>
+            </select>
+          </label>
+
+          <fieldset>
+            <legend>考试形式</legend>
+            <div class="segmented" role="radiogroup" aria-label="可否线上考试">
+              <label><input type="radio" name="online" value="all" checked />不限</label>
+              <label><input type="radio" name="online" value="yes" />可线上</label>
+              <label><input type="radio" name="online" value="no" />线下/考点</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>报名费</legend>
+            <div class="segmented" role="radiogroup" aria-label="费用类型">
+              <label><input type="radio" name="feeType" value="all" checked />不限</label>
+              <label><input type="radio" name="feeType" value="free" />免费</label>
+              <label><input type="radio" name="feeType" value="paid" />不免费</label>
+            </div>
+          </fieldset>
+
+          <div class="fee-range" id="feeRange" aria-live="polite">
+            <label>
+              <span>最低 USD</span>
+              <input id="minFee" type="number" min="0" step="1" placeholder="0" />
+            </label>
+            <label>
+              <span>最高 USD</span>
+              <input id="maxFee" type="number" min="0" step="1" placeholder="600" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-strip" aria-live="polite">
+        <div>
+          <strong id="resultCount">0</strong>
+          <span>个考试匹配</span>
+        </div>
+        <div>
+          <strong id="onlineCount">0</strong>
+          <span>个可线上</span>
+        </div>
+        <div>
+          <strong id="freeCount">0</strong>
+          <span>个免费</span>
+        </div>
+      </section>
+
+      <section id="gallery" class="gallery" aria-label="考试 Gallery"></section>
+
+      <section id="emptyState" class="empty-state" hidden>
+        <h2>没有找到匹配考试</h2>
+        <p>试试调整日期范围、放宽费用区间、选择全部学科，或者用更短的关键词搜索。</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>费用与日期会因国家、考点和预约时段变化；卡片中的链接指向官方或考试中心页面，报名前请再次确认。</p>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
